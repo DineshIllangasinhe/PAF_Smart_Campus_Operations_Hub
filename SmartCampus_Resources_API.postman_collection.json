@@ -1,0 +1,295 @@
+{
+  "info": {
+    "name": "Smart Campus - Resources API",
+    "description": "Module A: Facilities & Assets Catalogue - All CRUD and Search endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "resourceId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Resource",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Computer Lab A1\",\n  \"type\": \"LAB\",\n  \"capacity\": 60,\n  \"location\": \"Building A, Floor 2\",\n  \"status\": \"ACTIVE\",\n  \"availableFrom\": \"08:00\",\n  \"availableTo\": \"20:00\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/resources",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resources"]
+        },
+        "description": "Create a new campus resource (room, lab, or equipment)."
+      },
+      "response": []
+    },
+    {
+      "name": "Create Resource - Equipment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Projector XL-200\",\n  \"type\": \"EQUIPMENT\",\n  \"capacity\": 1,\n  \"location\": \"Warehouse Block C\",\n  \"status\": \"ACTIVE\",\n  \"availableFrom\": \"09:00\",\n  \"availableTo\": \"17:00\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/resources",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resources"]
+        },
+        "description": "Create an equipment resource."
+      },
+      "response": []
+    },
+    {
+      "name": "Create Resource - Room",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Conference Room B3\",\n  \"type\": \"ROOM\",\n  \"capacity\": 25,\n  \"location\": \"Building B, Floor 3\",\n  \"status\": \"ACTIVE\",\n  \"availableFrom\": \"07:30\",\n  \"availableTo\": \"21:00\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/resources",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resources"]
+        },
+        "description": "Create a room resource."
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Resources",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/resources",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resources"]
+        },
+        "description": "Retrieve all campus resources."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Resource By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/resources/{{resourceId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resources", "{{resourceId}}"]
+        },
+        "description": "Retrieve a single resource by its MongoDB ObjectId."
+      },
+      "response": []
+    },
+    {
+      "name": "Update Resource",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Computer Lab A1 - Renovated\",\n  \"type\": \"LAB\",\n  \"capacity\": 80,\n  \"location\": \"Building A, Floor 2\",\n  \"status\": \"ACTIVE\",\n  \"availableFrom\": \"07:00\",\n  \"availableTo\": \"22:00\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/resources/{{resourceId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resources", "{{resourceId}}"]
+        },
+        "description": "Fully update an existing resource by ID."
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Resource",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/resources/{{resourceId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resources", "{{resourceId}}"]
+        },
+        "description": "Delete a resource by its ID."
+      },
+      "response": []
+    },
+    {
+      "name": "Search by Type - LAB",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/resources/search?type=LAB",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resources", "search"],
+          "query": [
+            {
+              "key": "type",
+              "value": "LAB"
+            }
+          ]
+        },
+        "description": "Search resources by type (ROOM, LAB, EQUIPMENT)."
+      },
+      "response": []
+    },
+    {
+      "name": "Search by Type - ROOM",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/resources/search?type=ROOM",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resources", "search"],
+          "query": [
+            {
+              "key": "type",
+              "value": "ROOM"
+            }
+          ]
+        },
+        "description": "Search resources of type ROOM."
+      },
+      "response": []
+    },
+    {
+      "name": "Search by Min Capacity",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/resources/search?capacity=50",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resources", "search"],
+          "query": [
+            {
+              "key": "capacity",
+              "value": "50"
+            }
+          ]
+        },
+        "description": "Search resources with capacity >= specified value."
+      },
+      "response": []
+    },
+    {
+      "name": "Search by Location",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/resources/search?location=Building A",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resources", "search"],
+          "query": [
+            {
+              "key": "location",
+              "value": "Building A"
+            }
+          ]
+        },
+        "description": "Search resources by location (case-insensitive partial match)."
+      },
+      "response": []
+    },
+    {
+      "name": "Validation Error - Empty Name",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"type\": \"LAB\",\n  \"capacity\": 30,\n  \"location\": \"Building C\",\n  \"status\": \"ACTIVE\",\n  \"availableFrom\": \"08:00\",\n  \"availableTo\": \"18:00\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/resources",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resources"]
+        },
+        "description": "Demonstrates 400 validation error when name is blank."
+      },
+      "response": []
+    },
+    {
+      "name": "Validation Error - Negative Capacity",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test Lab\",\n  \"type\": \"LAB\",\n  \"capacity\": -10,\n  \"location\": \"Building D\",\n  \"status\": \"ACTIVE\",\n  \"availableFrom\": \"08:00\",\n  \"availableTo\": \"18:00\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/resources",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resources"]
+        },
+        "description": "Demonstrates 400 validation error when capacity is negative."
+      },
+      "response": []
+    },
+    {
+      "name": "Not Found Error",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/resources/000000000000000000000000",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "resources", "000000000000000000000000"]
+        },
+        "description": "Demonstrates 404 Not Found when resource ID does not exist."
+      },
+      "response": []
+    }
+  ]
+}
